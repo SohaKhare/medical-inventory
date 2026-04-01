@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard - Medical Inventory</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="dashboard-container">
+      <div class="header">
+        <h1>Medical Inventory Management System</h1>
+        <div>
+          <span
+            id="user-display"
+            style="margin-right: 15px; font-weight: bold"
+          ></span>
+          <button id="logout-btn" class="btn btn-secondary logout-btn">
+            Logout
+          </button>
+        </div>
+      </div>
+
+      <div id="alert-box" class="alert"></div>
+
+      <div class="card">
+        <h3 id="form-title">Add New Medicine</h3>
+        <form id="medicine-form">
+          <input type="hidden" id="medicine-id" />
+          <div class="medicine-form">
+            <div class="form-group">
+              <label for="name">Medicine Name</label>
+              <input
+                type="text"
+                id="name"
+                required
+                placeholder="e.g. Paracetamol"
+              />
+            </div>
+            <div class="form-group">
+              <label for="category">Category</label>
+              <input
+                type="text"
+                id="category"
+                required
+                placeholder="e.g. Painkiller"
+              />
+            </div>
+            <div class="form-group">
+              <label for="manufacturer">Manufacturer</label>
+              <input
+                type="text"
+                id="manufacturer"
+                required
+                placeholder="e.g. Pharma Inc"
+              />
+            </div>
+            <div class="form-group">
+              <label for="expiry">Expiry Date</label>
+              <input type="date" id="expiry" required />
+            </div>
+            <div class="form-group">
+              <label for="stock">Stock Quantity</label>
+              <input type="number" id="stock" required min="0" value="0" />
+            </div>
+            <div class="form-group">
+              <label for="price">Price</label>
+              <input
+                type="number"
+                id="price"
+                required
+                min="0.01"
+                step="0.01"
+                placeholder="0.00"
+              />
+            </div>
+            <div class="form-actions">
+              <button
+                type="button"
+                id="cancel-btn"
+                class="btn btn-secondary"
+                style="display: none"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                id="submit-btn"
+                class="btn"
+                style="width: auto"
+              >
+                Add Medicine
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>Inventory Records</h3>
+        <div class="search-container">
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Search by name, category, or manufacturer..."
+          />
+        </div>
+        <div style="overflow-x: auto">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Manufacturer</th>
+                <th>Expiry</th>
+                <th>Stock</th>
+                <th>Price</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="medicine-table-body">
+              <!-- Records dynamically injected here -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
